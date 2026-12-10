@@ -5,7 +5,7 @@ import aditya.llm as llm
 from datetime import datetime
 
 from aditya.llm import chat
-from aditya.tools import list_files, read_files, write_files, edit_files, TOOLS
+from aditya.tools import list_files, read_files, write_files, edit_files, is_inside_workspace, TOOLS
 
 FUNCTIONS = {
     "list_files": list_files,
@@ -20,7 +20,20 @@ Read a file before editing it. When finished, reply with a short summary."""
 
 
 # ---------- Step 5: ask before changing files ----------
+# Deny by default: a tool runs only if it is listed here.
+AUTO_ALLOWED = {"list_files", "read_files"}   # safe, run without asking
+ASK_FIRST = {"write_files", "edit_files"}     # run only if the user says y
+# Any other tool (e.g. a future run_shell or delete_file) is blocked
+# until it is deliberately added to one of these sets.
+
+
 def ask_permission(name, arguments):
+    if name in AUTO_ALLOWED:
+        return True
+    if name not in ASK_FIRST:
+        print(f"\nBlocked {name}: not in the allowed tool list")
+        return False
+
     if name == "write_files":
         print(f"\nWrite to {arguments.get('path')}:")
         print(arguments.get("content"))
@@ -28,8 +41,6 @@ def ask_permission(name, arguments):
         print(f"\nEdit {arguments.get('path')}:")
         print("- " + str(arguments.get("old")))
         print("+ " + str(arguments.get("new")))
-    else:
-        return True   # list/read are safe, no need to ask
 
     answer = input("Apply? [y/n] ")
     return answer.lower() == "y"
@@ -38,6 +49,11 @@ def ask_permission(name, arguments):
 def run_tool(name, arguments):
     if name not in FUNCTIONS:
         return "ERROR: unknown tool"
+    if name not in AUTO_ALLOWED and name not in ASK_FIRST:
+        print(f"\nBlocked {name}: not in the allowed tool list")
+        return f"ERROR: tool {name} is not allowed"
+    if name in ASK_FIRST and not is_inside_workspace(arguments.get("path") or ""):
+        return "ERROR: changing files outside the project folder is not allowed"
     if not ask_permission(name, arguments):
         return "User rejected this change"
     try:

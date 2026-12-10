@@ -1,5 +1,16 @@
 import os
 
+
+def is_inside_workspace(path) -> bool:
+    """True only if path resolves to somewhere inside the current working folder."""
+    root = os.path.normcase(os.path.realpath(os.getcwd()))
+    target = os.path.normcase(os.path.realpath(path))
+    try:
+        return os.path.commonpath([root, target]) == root
+    except ValueError:  # different drives on Windows, e.g. C: vs D:
+        return False
+
+
 def list_files(path) -> str:
     if os.path.exists(path):
         return "\n".join(os.listdir(path))
@@ -15,6 +26,8 @@ def read_files(path) -> str:
         return "nothing found"
 
 def write_files(path, content) -> str:
+    if path and not is_inside_workspace(path):
+        return "ERROR: writing outside the project folder is not allowed"
     if path:
         with open(path, "w", encoding="utf-8") as f:
             f.write(content)
@@ -23,6 +36,8 @@ def write_files(path, content) -> str:
         return "nothing found"
 
 def edit_files(path, old, new) -> str:
+    if not is_inside_workspace(path):
+        return "ERROR: editing outside the project folder is not allowed"
     if os.path.exists(path):
         with open(path, "r", encoding="utf-8") as f:
             content = f.read()

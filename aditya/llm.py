@@ -1,6 +1,6 @@
 import requests
 
-MODEL = "qwen3.5:2b"
+MODEL = "openbmb/minicpm5-2b:latest"
 
 def chat(messages, tools):
     response = requests.post("http://localhost:11434/api/chat",
