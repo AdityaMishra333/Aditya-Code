@@ -1,6 +1,7 @@
 import requests
+from aditya.changeModel import models
 
-MODEL = "openbmb/minicpm5-2b:latest"
+MODEL = models
 
 def chat(messages, tools):
     response = requests.post("http://localhost:11434/api/chat",
