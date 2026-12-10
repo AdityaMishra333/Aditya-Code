@@ -1,3 +1,0 @@
-Aditya Code is a local coding agent.
-It uses Ollama models on CPU.
-Goal: understand how agent harnesses work.
