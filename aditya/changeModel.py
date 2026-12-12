@@ -4,5 +4,6 @@ models = "lfm3:1.7b"
 
 # for multiple models :
 # models = [
-#     "lfm3:1.7b"
+#     "lfm3:1.7b",
+#     "qwen3.5:2b"
 # ]

@@ -1,13 +1,13 @@
 import os
+import subprocess
 
 
 def is_inside_workspace(path) -> bool:
-    """True only if path resolves to somewhere inside the current working folder."""
     root = os.path.normcase(os.path.realpath(os.getcwd()))
     target = os.path.normcase(os.path.realpath(path))
     try:
         return os.path.commonpath([root, target]) == root
-    except ValueError:  # different drives on Windows, e.g. C: vs D:
+    except ValueError:
         return False
 
 
@@ -50,6 +50,18 @@ def edit_files(path, old, new) -> str:
             return "old text not found"
     else:
         return "nothing found"
+
+def run_command(command) -> str:
+    try:
+        r = subprocess.run(command, shell=True, capture_output=True, text=True,
+                           timeout=60, stdin=subprocess.DEVNULL)
+        output = (r.stdout + r.stderr).strip()
+        if output:
+            return output[-3000:]
+        else:
+            return "command finished with no output"
+    except subprocess.TimeoutExpired:
+        return "ERROR: command took longer than 60 seconds and was stopped"
 
 
 TOOLS = [
@@ -109,6 +121,21 @@ TOOLS = [
                 "path": {"type": "string", "description": "file path"}
             },
             "required": ["path"]
+        }
+    }
+}
+,
+    {
+    "type": "function",
+    "function": {
+        "name": "run_command",
+        "description": "Run a terminal command, for example python app.py or npm test, and return its output",
+        "parameters": {
+            "type": "object",
+            "properties": {
+                "command": {"type": "string", "description": "the command to run"}
+            },
+            "required": ["command"]
         }
     }
 }

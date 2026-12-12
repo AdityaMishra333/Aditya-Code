@@ -1,50 +1,79 @@
 # Aditya Code
 
-An agent harness like Claude Code that runs on local LLMs through Ollama. It reads, writes and edits files in the folder you run it from. Built for small models on normal laptops without a GPU.
+An agent harness like Claude Code that runs on local LLMs through Ollama. Open a terminal in any folder, type `aditya` and tell it what to build or fix in plain English. It reads, writes and edits files in that folder and can run commands to test its own code. Built for small models on normal laptops without a GPU.
 
 ## Requirements
 
 Python 3.10 or above
-Ollama
+Ollama (latest version) from ollama.com
 Git
 
-## Setup
+## Install
 
-Install Ollama from ollama.com and pull the recommended model
+Pull the default model
 
 ```
 ollama pull lfm3:1.7b
 ```
 
-Clone the project and install it
+Install pipx once, then close and reopen the terminal
 
 ```
-git clone https://github.com/AdityaMishra333/Aditya-Code.git
-cd Aditya-Code
-python -m venv .venv
-.venv\Scripts\Activate.ps1
-pip install -e .
+python -m pip install --user pipx
+python -m pipx ensurepath
 ```
 
-On Linux or Mac activate the venv with `source .venv/bin/activate`
+Install Aditya Code globally
+
+```
+pipx install git+https://github.com/AdityaMishra333/Aditya-Code.git
+```
+
+Now `aditya` works in every terminal and every folder. No venv and no project folder needed.
 
 ## Usage
 
-Activate the venv, open the folder you want to work in and run
+Open a terminal in the folder you want to work in and run
 
 ```
-aditya "create hello.py that prints hello world"
+aditya
 ```
 
-To use another model for one task
+Then type tasks in plain English, one after another. It remembers earlier tasks in the same session.
 
 ```
-aditya "fix the bug in app.py" --model qwen3:4b
+> create hello.py that prints hello world
+> now make it ask for my name first
 ```
 
-To change the default model edit `aditya/changeModel.py`. Any Ollama model with tool support works.
+Commands inside a session
 
-Before writing or editing a file it shows the change and asks y or n. Every run is saved in the logs folder.
+```
+/auto    file changes in this folder stop asking for permission, commands still ask
+/clear   forget the session and start fresh
+/exit    quit
+```
+
+For a single task without opening a session
+
+```
+aditya create hello.py that prints hello world
+```
+
+To use another model, pass it when starting. Any Ollama model with tool support works. lfm3:1.7b is a faster option on low end laptops.
+
+```
+aditya --model qwen3.5:2b
+```
+
+Before writing or editing a file or running a command it shows what it will do and asks y or n. It cannot write outside the folder you started it in. Every session is saved in a logs folder inside that folder.
+
+## Update or remove
+
+```
+pipx upgrade aditya-code
+pipx uninstall aditya-code
+```
 
 ## License
 
