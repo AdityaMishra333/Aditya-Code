@@ -75,6 +75,18 @@ pipx upgrade aditya-code
 pipx uninstall aditya-code
 ```
 
+## Roadmap
+
+Next features planned
+
+- Codebase RAG so small models can answer questions about big projects that do not fit in their context, with file and line citations
+- Eval runner with a fixed set of coding tasks that scores every version and model, so each change is measured
+- Self check after every task, the agent runs the code and confirms the result before saying done
+- Search tools to find files and text across a project
+- /model command to switch models inside a session
+- Cloud model support through OpenRouter and NVIDIA NIM next to local Ollama
+- Simple web interface next to the terminal
+
 ## License
 
 Free for personal and non commercial use under PolyForm Noncommercial 1.0.0. Selling is not allowed. If you use it in your project give credit as
