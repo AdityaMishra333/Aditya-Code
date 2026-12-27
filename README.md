@@ -8,6 +8,8 @@ Python 3.10 or above
 Ollama (latest version) from ollama.com
 Git
 
+No GPU is needed. It has been tested on a 16 GB RAM laptop with a Ryzen 5 processor and integrated graphics, and on an 8 GB RAM laptop without a GPU, using 1.5 to 2 billion parameter models.
+
 ## Install
 
 Pull the default model
@@ -60,11 +62,13 @@ For a single task without opening a session
 aditya create hello.py that prints hello world
 ```
 
-To use another model, pass it when starting. Any Ollama model with tool support works. lfm3:1.7b is a faster option on low end laptops.
+The default model is lfm3:1.7b, which is fast on low end laptops. To use another model, pass it when starting. Any Ollama model with tool support works.
 
 ```
 aditya --model qwen3.5:2b
 ```
+
+To change the default model permanently, edit aditya/changeModel.py.
 
 Before writing or editing a file or running a command it shows what it will do and asks y or n. It cannot write outside the folder you started it in. Every session is saved in a logs folder inside that folder.
 
@@ -92,3 +96,7 @@ Next features planned
 Free for personal and non commercial use under PolyForm Noncommercial 1.0.0. Selling is not allowed. If you use it in your project give credit as
 
 Based on Aditya Code by Aditya Mishra, github.com/AdityaMishra333/Aditya-Code
+
+## Aim
+
+AI coding agents like Claude Code are changing how software is built, but most of them need a paid subscription or powerful hardware. Many students and developers cannot afford either. Aditya Code exists so that anyone with a normal laptop, even one with little RAM and no GPU, can still use an agentic coding assistant for free, fully offline, on small local models. It is built for social welfare, not for profit, which is why it will always stay free and cannot be sold.
